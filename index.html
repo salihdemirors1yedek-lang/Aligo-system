@@ -1,0 +1,34 @@
+# Aligo Veri Yönetim Sistemi - Temel Taslak
+import os
+
+def aligo_panel():
+    # Bu kısım senin sisteme eklediğin hayali/yasal verileri temsil eder
+    veritabani = {
+        "1": {"ad": "Salih", "rol": "Yonetici", "durum": "Aktif"},
+        "2": {"ad": "Deniz", "rol": "Kullanici", "durum": "Pasif"},
+        "3": {"ad": "Zeynep", "rol": "Editor", "durum": "Aktif"}
+    }
+
+    print("-" * 30)
+    print("      ALIGO SORGU PANELI      ")
+    print("-" * 30)
+    
+    sorgu_id = input("Sorgulamak istediğiniz ID numarasını girin: ")
+
+    if sorgu_id in veritabani:
+        sonuc = veritabani[sorgu_id]
+        print(f"\n[+] KAYIT BULUNDU:")
+        print(f"Isim: {sonuc['ad']}")
+        print(f"Rol: {sonuc['rol']}")
+        print(f"Durum: {sonuc['durum']}")
+    else:
+        print("\n[!] Kayıt bulunamadı. Lütfen geçerli bir ID girin.")
+
+if __name__ == "__main__":
+    while True:
+        aligo_panel()
+        devam = input("\n Yeni sorgu yapmak istiyor musunuz? (E/H): ")
+        if devam.lower() != 'e':
+            print("Aligo Panel kapatılıyor...")
+            break
+        os.system('cls' if os.name == 'nt' else 'clear') # Ekranı temizler
